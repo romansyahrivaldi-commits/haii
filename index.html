@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>i lovee youu sayang 💖</title>
+  <style>
+    :root{
+      --bg1:#ff5f6d; /* pink */
+      --bg2:#ffc371; /* peach */
+      --bg3:#7F7FD5; /* purple */
+      --text:#ffffff;
+      --shadow: rgba(255,255,255,.5);
+      --glow: 0 0 14px rgba(255,255,255,.55), 0 0 32px rgba(255, 20, 147,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      background: linear-gradient(-45deg,var(--bg1),var(--bg2),var(--bg3),#ff9a9e);
+      background-size: 400% 400%;
+      animation: gradient 16s ease infinite;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    @keyframes gradient{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    .card{
+      position:relative;
+      width:min(860px,92vw);
+      padding: clamp(18px, 4vw, 32px);
+      border-radius: 28px;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.08));
+      border: 1px solid rgba(255,255,255,.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      text-align:center;
+      color:var(--text);
+    }
+    .title{
+      margin:0 0 .2rem;
+      font-size: clamp(22px, 5vw, 34px);
+      font-weight:700;
+      letter-spacing:.02em;
+      text-shadow: 0 2px 6px rgba(0,0,0,.2);
+    }
+    .type{
+      display:inline-block;
+      position:relative;
+      font-size: clamp(32px, 9vw, 72px);
+      font-weight:900;
+      letter-spacing:.03em;
+      text-shadow: 0 4px 12px rgba(0,0,0,.25);
+      filter: drop-shadow(0 6px 18px rgba(255, 0, 92, .35));
+      white-space:nowrap;
+    }
+    .type .cursor{
+      position:absolute; right:-.25em; top:0; bottom:0; margin:auto;
+      width: clamp(2px, .6vw, 6px);
+      background: currentColor;
+      animation: blink .9s steps(1,end) infinite;
+      border-radius:2px;
+      box-shadow: var(--glow);
+    }
+    @keyframes blink{ 50%{opacity:0} }.sub{
+  margin:.75rem 0 0;
+  font-size: clamp(14px, 3.2vw, 18px);
+  opacity:.9;
+}
+
+/* Floating hearts */
+.heart{
+  position: fixed;
+  pointer-events:none;
+  will-change: transform, opacity;
+  animation: floatUp linear forwards;
+  filter: drop-shadow(0 8px 18px rgba(255,0,122,.35));
+}
+@keyframes floatUp{
+  0%{ transform: translateY(0) scale(0.8) rotate(0deg); opacity:1 }
+  70%{ opacity:.9 }
+  100%{ transform: translateY(-120vh) scale(1.3) rotate(360deg); opacity:0 }
+}
+
+/* Sparkles */
+.sparkle{
+  position: fixed;
+  width: 6px; height: 6px; border-radius:50%;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255,255,255,.9);
+  animation: pop 900ms ease-out forwards;
+  pointer-events:none;
+}
+@keyframes pop{
+  0%{ transform: scale(0); opacity:1 }
+  80%{ transform: scale(1); opacity:1 }
+  100%{ transform: scale(0); opacity:0 }
+}
+
+/* Cute button */
+.btn{
+  margin-top: 1rem;
+  display:inline-flex; align-items:center; gap:.6rem;
+  padding:.8rem 1.1rem;
+  font-weight:700; font-size: clamp(14px,3.5vw,16px);
+  color:#ffeff7;
+  background: linear-gradient(90deg, rgba(255,105,180,.9), rgba(255,20,147,.9));
+  border:1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  box-shadow: 0 12px 24px rgba(255,20,147,.35);
+  cursor:pointer;
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.btn:active{ transform: translateY(2px) scale(.98) }
+
+.footer{
+  margin-top:1rem; opacity:.8; font-size:12px
+}
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="title">Untuk kamu yang kusayang 💗</p><div class="type" id="type">
+  <span id="typed"></span>
+  <i class="cursor" aria-hidden="true"></i>
+</div>
+
+<p class="sub">Tap layar untuk munculin banyak hati. ✨</p>
+
+<button class="btn" id="btnPlay" type="button" aria-label="Putar animasi">▶️ Putar Ulang Animasi</button>
+
+<div class="footer">Made with ❤ — buka file ini di Acode / browser hape</div>
+
+  </div>  <script>
+    // ====== Text to type ======
+    const message = "i lovee youu sayang"; // ganti sesuka hati
+
+    // ====== Typewriter ======
+    const typed = document.getElementById('typed');
+    const cursor = document.querySelector('.cursor');
+    const btnPlay = document.getElementById('btnPlay');
+
+    let idx = 0, typing, loopingHearts;
+
+    function typeIt(){
+      clearInterval(typing);
+      typed.textContent = '';
+      idx = 0;
+      typing = setInterval(()=>{
+        if(idx <= message.length){
+          typed.textContent = message.slice(0, idx);
+          idx++;
+        } else {
+          clearInterval(typing);
+          pulseOnce(typed);
+        }
+      }, 90);
+    }
+
+    function pulseOnce(el){
+      el.animate([
+        { transform:'scale(1)', textShadow:'0 0 0 rgba(255,255,255,0)' },
+        { transform:'scale(1.06)', textShadow:'0 0 22px rgba(255,255,255,.95)' },
+        { transform:'scale(1)' }
+      ], { duration: 700, easing:'ease-out' });
+    }
+
+    // ====== Hearts generator ======
+    function createHeart(x, y){
+      const size = Math.random()*28 + 14; // 14-42px
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.style.left = (x - size/2) + 'px';
+      el.style.top = (y - size/2) + 'px';
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.animationDuration = (Math.random()*3 + 4) + 's';
+      el.innerHTML = heartSVG();
+      document.body.appendChild(el);
+      setTimeout(()=> el.remove(), 7000);
+    }
+
+    function heartSVG(){
+      const hue = Math.floor(Math.random()*360);
+      const fill = `hsl(${hue} 90% 60%)`;
+      return `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="${fill}" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21s-6.716-4.298-9.428-7.01C-.54 11.96.22 7.27 4.07 6.32c2.1-.52 3.98.46 5 2.01 1.02-1.55 2.9-2.53 5-2.01 3.85.95 4.61 5.64 1.5 7.67C18.716 16.702 12 21 12 21z"/>
+      </svg>`;
+    }
+
+    function sparkle(x, y){
+      for(let i=0;i<12;i++){
+        const s = document.createElement('div');
+        s.className='sparkle';
+        const a = Math.random()*Math.PI*2;
+        const r = Math.random()*60 + 10;
+        s.style.left = (x + Math.cos(a)*r) + 'px';
+        s.style.top  = (y + Math.sin(a)*r) + 'px';
+        document.body.appendChild(s);
+        setTimeout(()=> s.remove(), 1000);
+      }
+    }
+
+    function autoHearts(){
+      clearInterval(loopingHearts);
+      loopingHearts = setInterval(()=>{
+        const x = Math.random()*window.innerWidth;
+        const y = window.innerHeight + 40; // start from bottom
+        createHeart(x, y);
+      }, 500);
+    }
+
+    // ====== Events ======
+    window.addEventListener('click', (e)=>{
+      createHeart(e.clientX, e.clientY);
+      sparkle(e.clientX, e.clientY);
+    });
+
+    btnPlay.addEventListener('click', ()=>{
+      typeIt();
+      pulseOnce(btnPlay);
+    });
+
+    // ====== Start ======
+    typeIt();
+    autoHearts();
+
+    // Center text cursor height after font loads
+    window.addEventListener('load', ()=>{
+      const rect = typed.getBoundingClientRect();
+      cursor.style.height = rect.height + 'px';
+    });
+    window.addEventListener('resize', ()=>{
+      const rect = typed.getBoundingClientRect();
+      cursor.style.height = rect.height + 'px';
+    });
+  </script></body>
+</html>
